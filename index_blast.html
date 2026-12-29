@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLAST activity &mdash; name the alga, then read its genes</title>
+<style> :root{--ink:#24201C;--body:#5A5550;--ars:#AB4D1D;--data:#1C5FA8;
+   --card:#EDE9E0;--edge:#CFC8BC;--paper:#FFFDF9}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--paper);color:var(--ink);
+   font:19px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ main{max-width:52rem;margin:0 auto;padding:1.5rem 1.1rem 4rem}
+ h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0 .2rem}
+ h2{font-size:1.35rem;margin:2.4rem 0 .5rem;padding-top:1.1rem;border-top:2px solid var(--edge)}
+ h3{font-size:1.06rem;margin:1.5rem 0 .4rem;color:var(--data)}
+ p{margin:.5rem 0}
+ .lede{color:var(--body);margin-bottom:1.4rem}
+ .card{background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+ .nb{background:#fff;border:2px solid var(--ars);border-radius:10px;padding:.9rem 1.1rem;margin:1.4rem 0}
+ .nb h4{margin:.1rem 0 .5rem;font-size:1rem;color:var(--ars);text-transform:uppercase;letter-spacing:.04em}
+ .nb ul{margin:.4rem 0 .2rem;padding-left:1.2rem}
+ .nb li{margin:.25rem 0}
+ pre{background:var(--card);border-radius:8px;padding:.7rem .8rem;overflow-x:auto;
+   font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;margin:.6rem 0}
+ button{font:inherit;font-size:.92rem;background:var(--data);color:#fff;border:0;
+   border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+ button:hover{background:#174f8c}
+ a{color:var(--data)}
+ a.go{display:inline-block;background:var(--ars);color:#fff;text-decoration:none;
+   border-radius:8px;padding:.55rem 1rem;font-weight:600;margin:.4rem 0}
+ .warn{border-left:5px solid var(--ars);background:#FBF3EC;padding:.7rem .9rem;
+   border-radius:0 8px 8px 0;margin:1rem 0}
+ .watch{border-left:5px solid var(--data);background:#EEF4FB;padding:.7rem .9rem;
+   border-radius:0 8px 8px 0;margin:1rem 0}
+ .muted{color:var(--body);font-size:.92rem}
+ table{border-collapse:collapse;width:100%;margin:.7rem 0;font-size:.95rem}
+ th,td{border:1px solid var(--edge);padding:.45rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--card);width:42%}
+ .skip{position:absolute;left:-9999px}
+ .skip:focus{position:static;display:inline-block;background:var(--data);color:#fff;
+   padding:10px 14px;border-radius:0 0 8px 0;text-decoration:none}
+ footer{margin-top:3rem;padding-top:1rem;border-top:2px solid var(--edge);color:var(--body);font-size:.92rem}
+ @media print{button,a.go{display:none}body{font-size:12pt}h2{page-break-after:avoid}}
+</style></head>
+<body><a class="skip" href="#start">Skip to the activity</a><main id="start">
+
+<h1>Name the alga, then read its genes</h1>
+<p class="lede">Introduction to Bioinformatics &middot; Unit 2. Three searches, one genome.
+Work in pairs &mdash; if you did not bring a laptop, pair with someone who did.</p>
+
+<div class="warn"><strong>Your notebook is your attendance today.</strong>
+Fill it as you go, not afterwards. Every entry answers the same five things:
+<em>the question &middot; what I did &middot; what came back &middot; what I concluded &middot; still unsure.</em><br>
+A screenshot with no sentence beside it is not a record.</div>
+
+<h2>Part 1 &middot; Name the organism</h2>
+<p>A conservation team scraped a green-brown film off rock in acid mine drainage and sent it
+for sequencing. This is what came back: <strong>689 bases</strong> of the small-subunit
+ribosomal RNA gene. Nobody has told you what it is.</p>
+
+<div class="card"><p><strong>Program:</strong> blastn (megablast)
+&nbsp;&middot;&nbsp; <strong>Database:</strong> Nucleotide collection (nr/nt)</p></div>
+
+<pre id="fa18">&gt;mine_discharge_scraping  18S rRNA gene, partial, 689 bp
+GTCAGAGGTGAAATTCTTGGATTTATGGAAGACATACAGCTGCGAAAGCGTTTGGCAAGGATATACCCAT
+TGATCAAGGACGAAAGTTAGGGGATCGAAGACGATTAGATACCGTCGTAGTCTTAACCATAAACGATGCC
+ATCTAAGAGATGGTGTCATCCTTTTTTTCCGGGAAACCAAAGCTTTTGGGTTCTGGGGGGAGTATGATCG
+CAAGTCTGAAACTTAAAGGAATTGACGGAAGGGCACCACCAGGAGTGGAGCCTGCGGCTTAATTTGACTC
+AACACGGGGCAACTTACCAGGTCCGGACATTTTTATGATTGACAGATTGATAGCTCTTTCTTGATTGAAT
+GGGTGGTGGTGCATGGCCGTTCTTAGTTGGTGGAGTGATTTGTCTGGTTAATTCCGTTAACGAACGAGAC
+CTTTTTCCTGCTAACTAGTTAACTTCTTAGAGGTACTATTCGTTTTTCACGGATGGAAGTTGTAGGCAAT
+AACAGGTCTGTGATGCCCTTTGATGTCCTGGGCTGCACGCGGGCTACACTGATGCATTCAAAGAGTTCTG
+ACAAGAGTTATTTTGGGTAATCTTTGAAAGTGCATCGTGCTTGGGATTGAATTCTGTAACTGTATTCATG
+AACGAGGAATTCCTTGTAAACGCGAGTCATCAACTTGCGTTGATTACGTCCCTGCCCTT</pre>
+<button type="button" id="copy18" data-target="fa18">Copy this sequence</button>
+<span id="said18" role="status" aria-live="polite"></span>
+<p><a class="go" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&amp;PAGE_TYPE=BlastSearch" target="_blank" rel="noopener">Open NCBI blastn &rarr;</a></p>
+
+<h3>Copy this table into your notebook and fill it in there</h3>
+<p>Do it before you interpret anything. The numbers go down first; the story comes afterwards. Keep the filled table in your notebook &mdash; it is the evidence the rest of your entry rests on.</p>
+<table><tbody>
+<tr><th>Top hit &mdash; name</th><td></td></tr>
+<tr><th>Top hit &mdash; Per. Ident</th><td></td></tr>
+<tr><th>Top hit &mdash; Query Cover</th><td></td></tr>
+<tr><th>Top hit &mdash; E value</th><td></td></tr>
+<tr><th>Second hit &mdash; name and per cent</th><td></td></tr>
+<tr><th>Third hit &mdash; name and per cent</th><td></td></tr>
+</tbody></table>
+
+<h3>Then make a picture</h3>
+<p><strong>Distance tree of results</strong> &mdash; near the top of the results page. Your
+sequence is drawn among its hits. Does it sit alone with one species, or inside a group that
+holds more than one genus?</p>
+<p><strong>Taxonomy</strong> &mdash; the fourth tab. The same hits grouped by who they are
+instead of ranked by score. How far up do you have to go before the answer stops being
+ambiguous &mdash; species, genus, or class?</p>
+
+<div class="warn"><strong>Argue about this before you move on.</strong> Your best hit is a
+perfect match. Does a perfect match mean you have identified the organism &mdash; or does it
+mean something else? Look at what rows two and three are called, and how close their numbers
+are to each other.</div>
+
+<div class="nb"><h4>Notebook &middot; entry 1 &middot; Naming the organism</h4><p><strong>Paste:</strong> the hit table, and one of the two pictures you made.</p><p><strong>Write, in your own words:</strong></p><ul><li><strong>What I did</strong> &mdash; blastn, which database, and that you changed nothing else.</li><li><strong>What came back</strong> &mdash; the four numbers, and what rows two and three are called.</li><li><strong>What I concluded</strong> &mdash; what you can honestly claim about this organism.</li><li><strong>Still unsure</strong> &mdash; what one ribosomal gene could not settle.</li></ul></div>
+
+<h2>Part 2 &middot; Watch the control</h2>
+<div class="watch"><p><strong>You do not run this one.</strong> Your instructor ran it beforehand
+and will walk you through the result on the projector. You watch, and you write &mdash; there is
+nothing to paste here.</p></div>
+<p>The gene is <strong>&beta;-tubulin</strong> from the same genome &mdash; one of several
+copies, about 445 amino acids. It builds the mitotic spindle. Every eukaryote has one; no
+bacterium does.</p>
+<p>This is the first <strong>protein</strong> search of the day, so it is a different program:
+blastp, not blastn. Everything else stays as the form offers it.</p>
+<p class="muted">Why not run it yourself? Because a control nobody checks is not a control, and
+because you need to know what an ordinary answer looks like before you can tell when you have
+an extraordinary one. Your six minutes of keyboard time are better spent on the gene that is
+actually in question.</p>
+
+<h3>What to watch for</h3>
+<ul>
+<li>Which names come first, and what kind of organisms they are.</li>
+<li>How far down the list you get before the organisms stop being eukaryotes.</li>
+<li>The per cent identity between a red alga and an animal.</li>
+</ul>
+
+<div class="nb"><h4>Notebook &middot; entry 2 &middot; The control gene</h4><p><strong>Nothing to paste for this one — you did not run it. Write it instead:</strong></p><ul><li><strong>What I did</strong> &mdash; say that you watched a result your instructor had already run, and which gene and which program it was.</li><li><strong>What came back</strong> &mdash; the first names, how far down the list the eukaryotes reach, and the identity between a red alga and an animal.</li><li><strong>What I concluded</strong> &mdash; what a gene inherited down its own lineage looks like.</li><li><strong>Still unsure</strong> &mdash; what a single control can and cannot rule out.</li></ul></div>
+
+<h2>Part 3 &middot; The arsenic pump</h2>
+<p>Same organism, same database, same settings. Only the gene changes. This one is an
+<strong>arsenite efflux protein</strong>, 457 amino acids &mdash; the pump that throws
+arsenic back out of the cell.</p>
+
+<div class="card"><p><strong>Program:</strong> blastp &nbsp;&middot;&nbsp;
+<strong>Accession:</strong> <code>XP_005706040.1</code></p>
+<p class="muted">Leave the database, the word size and the filter exactly as the form offers
+them. You should be able to say why each of those defaults is the right call here.</p></div>
+
+<pre id="fa">&gt;XP_005706040.1 arsenite efflux protein, ArsB family [Galdieria sulphuraria]
+MLDKLSTTVGEFTGDTDYVAALVIFLCTLVLVIWQPGGLGIGFSSLGGALVALFTGVISP
+TNIPTVFFIVWDATLTFVSLIIISLLLDESGFFHWAAILLAQLAKGHTLILFPLIILLGA
+VVSAFFANDGTALILTPIVVKMLQSLQFDKKATRAWVMSVGFIADTASLPLIISNLVNIV
+SASYFSISFPRYASIMILVDIVTVLASLSVLSIYFFRYLPRYYDITILPKAYSTVRDKIV
+FALVFPVLLLIVIADFVTTLYGVPVGAITALGAVILFLAASRFYQGGRGRVINLKKVLFN
+APWQIVLFSLGMYLVVFGLRNAGITYQISRLLNKFTPHGLVVTSLGTGFVSAIVSAITNN
+MPSVLLIALSIHETRSFHGTLTYQAMIYGNIIGCDLGPKFTPIGSLATLLWLHVLSTYGI
+YISWLEYCQTYILLTIPVLVASTCTLAGWLKVVGISA</pre>
+<button type="button" id="copy" data-target="fa">Copy this sequence</button>
+<span id="said" role="status" aria-live="polite"></span>
+<p><a class="go" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">Open NCBI BLAST &rarr;</a></p>
+<p class="muted">This one drops you on the front page, not on a form. Pick <strong>Protein BLAST</strong> yourself &mdash; last time the program was chosen for you, and this time you should be able to say why it is this one and not Nucleotide BLAST, blastx or tblastn.</p>
+
+<h3>Four tabs, four different questions</h3>
+<table><tbody>
+<tr><th>Descriptions</th><td>Who matched? Names, scores, identities, one row per hit.</td></tr>
+<tr><th>Graphic Summary</th><td>Where did it match? Full length, or one patch?</td></tr>
+<tr><th>Alignments</th><td>How did it match? Identities, positives, and whether anything had to be inserted.</td></tr>
+<tr><th>Taxonomy</th><td>What are they? The same hits counted by lineage instead of ranked by score.</td></tr>
+</tbody></table>
+<p>Open all four before you say anything out loud. Then read the first five
+<strong>names</strong> around the table &mdash; not the numbers, the names.</p>
+
+<div class="nb"><h4>Notebook &middot; entry 3 &middot; The arsenic pump</h4><p><strong>Paste:</strong> the hit table, and the Taxonomy tab.</p><p><strong>Write, in your own words:</strong></p><ul><li><strong>What I did</strong> &mdash; blastp, the accession, and which settings you left alone.</li><li><strong>What came back</strong> &mdash; the first names, and one alignment read properly: identities, positives, gaps.</li><li><strong>What I concluded</strong> &mdash; leave this blank until after Part 4.</li><li><strong>Still unsure</strong> &mdash; write the objection you would raise if you did not believe this.</li></ul></div>
+
+<h2>Part 4 &middot; Take its own genus away</h2>
+<p><em>Galdieria</em> matching <em>Galdieria</em> tells you that relatives share genes. You
+knew that before you sat down. The question underneath is different: leave its own family
+out, and who is left?</p>
+
+<div class="warn"><strong>Predict first, out loud.</strong> If this gene came down the
+eukaryotic line like every other gene in this alga, what should the next hits be? Say it now,
+so you cannot revise it afterwards.</div>
+
+<div class="card"><p><strong>Do not start a new search.</strong> Go back to the form and change
+one thing:</p>
+<p>Limit by <strong>Organism</strong> &rarr; type <code>Galdieria</code> &rarr; pick
+<code>taxid:83373</code> &rarr; tick <strong>exclude</strong>. Nothing else changes. Run it
+again.</p></div>
+
+<p>Then open <strong>Taxonomy</strong> again and count: of the hits that come back, how many
+are bacteria?</p>
+
+<div class="warn"><strong>One more, if you have time.</strong> Add a second organism line,
+<code>red algae (taxid:2763)</code>, left <em>unticked</em> so it is required, with
+<em>Galdieria</em> still excluded. Now you are asking which other red alga carries this gene.
+Run the same filter on the control gene afterwards and compare the two answers.</div>
+
+<div class="nb"><h4>Notebook &middot; entry 3, continued &middot; After excluding the genus</h4><p><strong>Paste:</strong> the hit table and the Taxonomy count from the second run, beside the first.</p><p><strong>Write, in your own words:</strong></p><ul><li><strong>What came back</strong> &mdash; how many hits, how many bacteria, and what they are called.</li><li><strong>What I concluded</strong> &mdash; now finish entry 3. What does this say about where the gene came from?</li><li><strong>Still unsure</strong> &mdash; absence of a hit is not absence of a gene. What would settle it?</li></ul></div>
+
+<footer>
+<p><strong>If the network fails:</strong> everything here is on the printed half-sheet, and the
+results are on the projector. You will not miss anything &mdash; write what you see on the
+screen at the front, and say in your notebook that that is where it came from.</p>
+<p>Sequences are public records from NCBI.</p>
+</footer>
+
+</main>
+<script>
+[['copy','said'],['copy18','said18']].forEach(function(p){
+  var btn=document.getElementById(p[0]); if(!btn) return;
+  btn.addEventListener('click', function(){
+    var t=document.getElementById(this.dataset.target).textContent;
+    var say=function(m){document.getElementById(p[1]).textContent=' '+m;};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){say('Copied.');},
+        function(){say('Could not copy \u2014 select the text instead.');});
+    } else { say('Select the text above and copy it.'); }
+  });
+});
+</script>
+</body></html>
